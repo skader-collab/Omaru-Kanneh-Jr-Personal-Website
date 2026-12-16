@@ -2,7 +2,7 @@
   <div class="blog-field{% if field.name == 'published' %} blog-publish-field{% elif field.name == 'image' %} blog-image-field{% endif %}">
     {% if field.name == 'published' %}
       <label class="publish-toggle" for="{{ field.id_for_label }}">{{ field }}<span>Publish this article</span></label>
-      <p class="field-help">Publishing records the date, time, and superuser account that published it.</p>
+      <p class="field-help">Publishing records the date, time, and account that published it.</p>
     {% else %}
       <label for="{{ field.id_for_label }}">{{ field.label }}</label>
       {{ field }}

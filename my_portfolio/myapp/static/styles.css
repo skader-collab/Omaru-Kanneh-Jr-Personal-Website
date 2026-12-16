@@ -76,6 +76,18 @@ body {
 }
 .main-nav a:hover, .main-nav a.active { color: #c82f43; }
 .main-nav a span { font-size: 13px; }
+.nav-logout-form { display: flex; align-items: stretch; }
+.nav-logout-form button {
+  min-width: 78px;
+  padding: 0 21px;
+  border: 0;
+  border-right: 1px solid #f0f0f0;
+  background: transparent;
+  color: #273239;
+  font: 700 10px Montserrat, Arial, sans-serif;
+  cursor: pointer;
+}
+.nav-logout-form button:hover { color: #c82f43; }
 .menu-toggle {
   width: 60px;
   border: 0;

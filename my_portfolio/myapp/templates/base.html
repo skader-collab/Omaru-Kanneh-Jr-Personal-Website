@@ -21,6 +21,12 @@
       <a {% if request.resolver_match.url_name == 'about' %}class="active" {% endif %}href="{% url 'about' %}">ABOUT <span>⌄</span></a>
       <a {% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blog_article' %}class="active" {% endif %}href="{% url 'blog' %}">BLOG</a>
       <a {% if request.resolver_match.url_name == 'contact' %}class="active" {% endif %}href="{% url 'contact' %}">CONTACT</a>
+      {% if user.is_authenticated %}
+        <form class="nav-logout-form" method="post" action="{% url 'blog_logout' %}">
+          {% csrf_token %}
+          <button type="submit">LOG OUT</button>
+        </form>
+      {% endif %}
     </nav>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>

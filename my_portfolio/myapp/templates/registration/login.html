@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Author Login | Oumaru Konneh Jr.{% endblock %}
+{% block content %}
+  <section class="page-hero blog-page-hero">
+    <p class="eyebrow">Blog author access</p>
+    <h1>Author <em>login.</em></h1>
+    <p>Sign in with your blog author account to manage your articles.</p>
+  </section>
+  <section class="blog-form-section">
+    <form class="blog-form" method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="field-error">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="blog-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="blog-form-actions">
+        <button class="campaign-button" type="submit"><span>SIGN IN</span><span class="check" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

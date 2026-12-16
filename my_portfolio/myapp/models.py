@@ -11,6 +11,13 @@ class BlogPost(models.Model):
     image = models.ImageField(upload_to='blog/%Y/%m/', blank=True)
     published = models.BooleanField(default=False)
     published_at = models.DateTimeField(blank=True, null=True)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name='authored_blog_posts',
+    )
     publisher = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

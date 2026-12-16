@@ -26,13 +26,15 @@
   <article class="article-body">
     {{ article.body|linebreaks }}
   </article>
-  {% if user.is_superuser %}
+  {% if can_edit_article or can_delete_article %}
     <div class="article-admin-actions">
-      <a class="campaign-button" href="{% url 'blog_edit' article.slug %}"><span>EDIT ARTICLE</span><span class="check" aria-hidden="true">✎</span></a>
-      <form method="post" action="{% url 'blog_delete' article.slug %}" onsubmit="return confirm('Delete this article permanently?');">
-        {% csrf_token %}
-        <button class="blog-delete-button" type="submit">DELETE ARTICLE</button>
-      </form>
+      {% if can_edit_article %}<a class="campaign-button" href="{% url 'blog_edit' article.slug %}"><span>EDIT ARTICLE</span><span class="check" aria-hidden="true">✎</span></a>{% endif %}
+      {% if can_delete_article %}
+        <form method="post" action="{% url 'blog_delete' article.slug %}" onsubmit="return confirm('Delete this article permanently?');">
+          {% csrf_token %}
+          <button class="blog-delete-button" type="submit">DELETE ARTICLE</button>
+        </form>
+      {% endif %}
     </div>
   {% endif %}
 {% elif editing %}
@@ -108,12 +110,12 @@
     {% endif %}
   </section>
 
-  {% if user.is_superuser %}
+  {% if perms.myapp.add_blogpost %}
     <section class="blog-form-section" id="create-article">
       <div class="blog-form-heading">
-        <p class="eyebrow">Administrator tools</p>
+        <p class="eyebrow">Author tools</p>
         <h2>Create a <em>new story.</em></h2>
-        <p>Only superusers can create, edit, publish, and delete articles.</p>
+        <p>Authorized blog authors can create, edit, publish, and delete their own articles.</p>
       </div>
       <form class="blog-form" method="post" action="{% url 'blog_create' %}" enctype="multipart/form-data">
         {% csrf_token %}
