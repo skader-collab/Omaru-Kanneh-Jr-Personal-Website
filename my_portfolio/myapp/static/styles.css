@@ -217,7 +217,7 @@ h1 em { color: #d83248; font-style: normal; }
 }
 
 
-/* Oumaru Konneh Jr. portfolio sections — retains the original charcoal/red palette. */
+/* Omaru Kanneh Jr. portfolio sections — retains the original charcoal/red palette. */
 .content-section,.focus-section,.contact-band,.site-footer,.page-hero{max-width:1200px;margin-left:auto;margin-right:auto}
 .content-section{background:#fff;padding:76px 7%}
 .about-preview{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:start}

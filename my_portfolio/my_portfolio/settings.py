@@ -28,7 +28,10 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DJANGO_DEBUG', '').lower() in {'1', 'true', 'yes'}
+RAILWAY_PUBLIC_DOMAIN = os.environ.get('RAILWAY_PUBLIC_DOMAIN', '').strip()
+DEBUG = os.environ.get(
+    'DJANGO_DEBUG', 'false' if RAILWAY_PUBLIC_DOMAIN else 'true'
+).lower() in {'1', 'true', 'yes'}
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -37,7 +40,6 @@ ALLOWED_HOSTS = [
     ).split(',')
     if host.strip()
 ]
-RAILWAY_PUBLIC_DOMAIN = os.environ.get('RAILWAY_PUBLIC_DOMAIN', '').strip()
 if RAILWAY_PUBLIC_DOMAIN:
     ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
 
